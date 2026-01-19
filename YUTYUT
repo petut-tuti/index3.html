@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuizMaster - Science Quiz</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+body{
+ font-family:Inter, sans-serif;
+ background:linear-gradient(180deg,#fffaf7 0%, #ffffff 100%);
+}
+.correct{background:#16a34a;color:white;}
+.wrong{background:#dc2626;color:white;}
+</style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center p-4">
+
+<!-- ================= FORM PAGE ================= -->
+<div id="formPage" class="bg-white shadow-xl rounded-xl p-6 w-full max-w-md">
+
+<h2 class="text-xl font-bold text-center mb-4">Quiz Information</h2>
+
+<input id="name" class="w-full border p-2 mb-2 rounded" placeholder="Student Name">
+<input id="teacher" class="w-full border p-2 mb-2 rounded" placeholder="Teacher Name">
+<input id="grade" class="w-full border p-2 mb-2 rounded" placeholder="Grade Level">
+<input id="section" class="w-full border p-2 mb-2 rounded" placeholder="Section">
+
+<select id="subject" class="w-full border p-2 mb-2 rounded">
+<option>Science</option>
+</select>
+
+<select id="period" class="w-full border p-2 mb-4 rounded">
+<option>First Quarter</option>
+<option>Second Quarter</option>
+<option>Third Quarter</option>
+<option>Fourth Quarter</option>
+</select>
+
+<button onclick="startQuiz()" class="w-full bg-red-700 text-white p-2 rounded font-semibold">
+Start Quiz
+</button>
+
+</div>
+
+<!-- ================= QUIZ PAGE ================= -->
+<div id="quizPage" class="hidden bg-white shadow-xl rounded-xl p-6 w-full max-w-xl">
+
+<div class="flex justify-between mb-2 font-semibold">
+<div>⏱ Time: <span id="timer">15</span></div>
+<div>Score: <span id="score">0</span></div>
+</div>
+
+<h3 id="question" class="text-lg font-bold mb-4"></h3>
+
+<div id="options" class="space-y-2"></div>
+
+<button id="nextBtn" onclick="nextQuestion()" class="hidden mt-4 bg-red-700 text-white p-
